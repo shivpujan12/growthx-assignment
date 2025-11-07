@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>GrowthX Assignment</title>
+        <link href="./styles.css" rel="stylesheet" />
+    </head>
+    <body>
+        <div class="animation-container">
+            <div class="blobs">
+                <div class="star">
+                    <img src="./assets/star.png" alt="star-image" />
+                </div>
+                <div class="inverted-triangle">
+                    <svg width="400" height="250" viewBox="0 0 400 250">
+                        <defs>
+                            <!-- Clip for stroke reveal -->
+                            <clipPath id="strokeClip">
+                                <rect x="-250" y="-200" width="0" height="800" id="strokeRevealRect" transform="rotate(-80 200 125)" />
+                            </clipPath>
+
+                            <!-- Clip for fill reveal-->
+                            <clipPath id="revealClip">
+                                <rect x="-250" y="-200" width="0" height="800" id="clipRect" transform="rotate(-45 200 125)" />
+                            </clipPath>
+                        </defs>
+
+                        <!-- Stroke -->
+                        <path
+                                id="strokePath"
+                                d="M 0,0 L 400,0 Q 155,50 200,400 Q 220,50 0,0 Z"
+                                fill="none"
+                                stroke="white"
+                                stroke-width="2"
+                                clip-path="url(#strokeClip)"
+                        />
+
+                        <!-- Fill -->
+                        <path
+                                d="M 0,0 L 400,0 Q 155,50 200,400 Q 220,50 0,0 Z"
+                                fill="white"
+                                stroke="none"
+                                clip-path="url(#revealClip)"
+                        />
+                    </svg>
+                </div>
+            </div>
+            <div class="text">
+                ELEVATE
+            </div>
+        </div>
+        <button id="restart-button">Restart</button>
+        <script src="./script.js"></script>
+    </body>
+</html>
